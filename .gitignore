@@ -1,6 +1,9 @@
 # Runtime artifacts
 .bridge-apply.log
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # Plugin-owned workspace state (dedupe index)
 .dsh-bridge/
@@ -10,6 +13,12 @@
 *.bak-*
 node_modules/
 pnpm-lock.yaml
+
+# Tooling / coverage output
+coverage/
+.nyc_output/
+.env
+.env.*
 
 # OS noise
 .DS_Store
