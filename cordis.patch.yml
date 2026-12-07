@@ -1,0 +1,5 @@
+# Bundle patch: insert the bridge plugin row into the composed profile.
+- insert:
+    - id: deepseek-bridge
+      name: dsh-deepseek-web-bridge
+      config: {}

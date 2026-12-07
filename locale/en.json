@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DeepSeek web bridge",
+    "description": "Import DeepSeek web conversations as resumable sessions and export a continue-chat pack.",
+    "detail": "docs/DETAIL.md"
+  }
+}

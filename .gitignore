@@ -1,0 +1,16 @@
+# Runtime artifacts
+.bridge-apply.log
+*.log
+
+# Plugin-owned workspace state (dedupe index)
+.dsh-bridge/
+
+# Local DSH artifacts, never part of the package
+*.zstd
+*.bak-*
+node_modules/
+pnpm-lock.yaml
+
+# OS noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,59 @@
+{
+  "name": "dsh-deepseek-web-bridge",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Import DeepSeek web conversations into DeepSeek Harness as resumable sessions.",
+  "type": "module",
+  "license": "MIT",
+  "author": "User-8421",
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./index.js",
+  "homepage": "https://github.com/User-8421/dsh-deepseek-web-bridge#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/User-8421/dsh-deepseek-web-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/User-8421/dsh-deepseek-web-bridge/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "chat",
+    "import",
+    "share",
+    "web"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  }
+}

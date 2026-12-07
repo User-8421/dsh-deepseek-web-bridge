@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DeepSeek 网页对话桥",
+    "description": "把网页版 DeepSeek 的对话导入为可继续对话的会话，并可导出续聊包。",
+    "detail": "docs/DETAIL.md"
+  }
+}
