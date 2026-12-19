@@ -1,6 +1,6 @@
 # dsh-deepseek-web-bridge
 
-把**网页版 DeepSeek（chat.deepseek.com）的对话**导入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH），变成可继续对话的真实会话；反向也能把 DSH 会话导出成可粘贴回网页端的续聊包。
+把**网页版 DeepSeek（chat.deepseek.com）的对话**导入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH），变成可继续对话的真实会话；反向也能把 DSH 会话导出成可粘贴回网页端的续聊包。其中 100% 的代码由 LLM 生成。
 
 > 名字：`dsh` = DeepSeek Harness 插件前缀，`deepseek` = 数据来源，`bridge` = 双向桥接（导入 + 导出续聊包）。
 
