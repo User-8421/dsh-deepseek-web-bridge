@@ -1,16 +1,13 @@
 {
   "name": "dsh-deepseek-web-bridge",
   "version": "0.1.0",
-  "private": false,
+  "private": true,
   "description": "Import DeepSeek web conversations into DeepSeek Harness as resumable sessions.",
   "type": "module",
   "license": "MIT",
   "author": "User-8421",
   "engines": {
     "node": ">=20"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "main": "./index.js",
   "homepage": "https://github.com/User-8421/dsh-deepseek-web-bridge#readme",

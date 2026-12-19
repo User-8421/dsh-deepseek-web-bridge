@@ -19,17 +19,13 @@ English summary: import DeepSeek web conversations into DSH as resumable session
 
 ## 安装
 
-从 npm：
-
-```bash
-dsh plugin --profile desktop add dsh-deepseek-web-bridge
-```
-
-从 GitHub（想跟源码或还没发版时）：
+从 GitHub：
 
 ```bash
 dsh plugin --profile desktop add github:User-8421/dsh-deepseek-web-bridge
 ```
+
+> 尚未发布到 npm，请勿用 `npm install` 或 `dsh plugin add dsh-deepseek-web-bridge` 安装（npm 上目前没有这个包）。
 
 从本地目录（开发时用）：
 
