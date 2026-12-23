@@ -1,10 +1,10 @@
 # dsh-deepseek-web-bridge
 
-把**网页版 DeepSeek（chat.deepseek.com）的对话**导入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH），变成可继续对话的真实会话；反向也能把 DSH 会话导出成可粘贴回网页端的续聊包。其中 100% 的代码由 LLM 生成。
+把**网页版 DeepSeek（chat.deepseek.com）的对话**导入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH），变成可继续对话的真实会话。其中 100% 的代码由 LLM 生成。
 
-> 名字：`dsh` = DeepSeek Harness 插件前缀，`deepseek` = 数据来源，`bridge` = 双向桥接（导入 + 导出续聊包）。
+> 名字：`dsh` = DeepSeek Harness 插件前缀，`deepseek` = 数据来源，`bridge` = 桥接（把网页对话带进 DSH，并支持导出 DSH 会话）。
 
-English summary: import DeepSeek web conversations into DSH as resumable sessions — share links need no credentials, an account token is optional, and DSH sessions can be exported back as a paste-ready continuation pack.
+English summary: import DeepSeek web conversations into DSH as resumable sessions — share links need no credentials, an account token is optional. DSH sessions can also be exported as Markdown text (the DeepSeek web app does not support importing conversations).
 
 ## 为什么需要它
 
@@ -62,7 +62,7 @@ dsh plugin --profile desktop add link:"<本仓库路径>"
 ```text
 /bridge-import <分享链接|文本文件>   # 分享链接或粘贴文本导入
 /bridge-attach [会话id|分享链接]     # 把已导入的会话补挂进当前工作区
-/bridge-export [会话id] [模式]       # 导出续聊包：transcript | continue | digest
+/bridge-export [会话id] [模式]       # 导出 Markdown 文本：transcript | continue | digest
 ```
 
 ## 行为说明
@@ -84,13 +84,13 @@ dsh plugin --profile desktop add link:"<本仓库路径>"
 
 - [`dsh-share-import`](https://github.com/Sillykjs/dsh-share-import)：分享链接 → 静态会话，单向导入。
 - [`dsh-web-import`](https://github.com/Ranz-Feng/dsh-web-import)：解析 `conversations.json` 的 CLI 工具。
-- 本项目：分享链接 / 账号直读 / 粘贴文本三种来源统一到一个会话写入路径，并额外提供「DSH → 网页端」的续聊包导出。
+- 本项目：分享链接 / 账号直读 / 粘贴文本三种来源统一到一个会话写入路径，并额外提供把 DSH 会话导出为 Markdown 文本的 `/bridge-export`（网页端不支持导入对话，导出文本仅供保存或复制参考）。
 
 特别说明，npm 上曾有一个包就叫 `dsh-deepseek-bridge`（[Culeot/dsh-deepseek-bridge](https://github.com/Culeot/dsh-deepseek-bridge)，0.2.5），**方向与本项目相反**，因此本插件改名为 `dsh-deepseek-web-bridge`：
 
 | | `Culeot/dsh-deepseek-bridge` | 本项目 |
 |---|---|---|
-| 方向 | DSH → 网页端：让 agent 用 Playwright 驱动浏览器，把问题发给网页端 V4 Pro，拿回方案再执行 | 网页端 → DSH：把网页端已有对话导入成可续聊的会话 |
+| 方向 | DSH → 网页端：让 agent 用 Playwright 驱动浏览器，把问题发给网页端 V4 Pro，拿回方案再执行 | 网页端 → DSH：把网页端已有对话导入成 DSH 会话，可在 DSH 内继续对话 |
 | 依赖 | 需要浏览器 + 保存的登录态（Playwright） | 分享链接零凭据；账号直读是可选项 |
 | 产物 | 一次「提问→方案→执行」的运行记录 | DSH 里一条静态历史会话，可继续对话 |
 | 名字 | `dsh-deepseek-bridge` | `dsh-deepseek-web-bridge` |

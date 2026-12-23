@@ -1,6 +1,6 @@
 # DeepSeek 网页对话桥
 
-把 **网页版 DeepSeek（chat.deepseek.com）** 的对话导入成 DeepSeek Harness 里的真实会话，打开就能看、接着能聊；反向能把当前会话导出成可粘贴回网页端的续聊包。
+把 **网页版 DeepSeek（chat.deepseek.com）** 的对话导入成 DeepSeek Harness 里的真实会话，打开就能看、接着能聊；另外可以把当前 DSH 会话导出成 Markdown 文本，供保存或复制参考（网页端不支持导入对话）。
 
 两条导入通道，**默认走分享链接**：
 
@@ -75,13 +75,13 @@
 
 已经损坏的旧会话无法靠打开修复，只能改日志（在 `step/start` 之后插入一条空 system 并重排 seq），或者删掉重新导入。
 
-### 反向：把 DSH 会话带回网页端
+### 导出：把 DSH 会话导出为 Markdown
 
 ```text
 /bridge-export [sessionId] [transcript|continue|digest]
 ```
 
-`continue` 会加上「这是既有上下文，请直接等我的下一个问题」的包装，粘贴到网页端新会话即可续聊。
+`continue` 会加上「这是既有上下文，请直接等我的下一个问题」的包装，方便把文本当作上下文粘贴到其他支持长文本的工具。**网页版 DeepSeek 不支持导入对话**，导出结果仅供保存或复制参考，不能直接导回网页端续聊。
 
 ## 超长会话
 
@@ -94,7 +94,7 @@
 | 去重索引 | `<会话工作区>\.dsh-bridge\index.json` | 插件自有状态，**跟随执行命令的那个会话所在的工作区** |
 | 会话日志 | Harness 的 `sessionPersistence` 存储根 | 产品存储，插件不直接开文件，只调 `create/append/flush/close` 并读回校验 |
 | 会话归属 | Harness 的 Workspace 注册表 | 导入后把会话 attach 进该目录的 Workspace，侧边栏才会列出它 |
-| 其他 | 无 | 导出走剪贴板/返回值，不落盘 |
+| 其他 | 无 | 导出通过命令返回文本，不落盘 |
 
 **目标工作区取自执行命令的会话**（`ctx.workingDirectory.ensure(agent)`），不是进程启动目录——一个 Harness 进程服务所有工作区，用进程目录会让导入落到错误项目，并让所有工作区共用同一份去重索引。同一个分享在不同工作区是**两个独立会话**（会话 id 含工作区路径），可以各导一份，互不遮挡。
 

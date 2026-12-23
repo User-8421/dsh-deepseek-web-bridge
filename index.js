@@ -561,7 +561,7 @@ export function apply(ctx) {
 
     ctx.effect(() => commands.register({
       name: 'bridge-export',
-      description: 'Export a session as Markdown you can paste into the DeepSeek web app',
+      description: 'Export a session as Markdown (transcript | continue | digest)',
       input: { hint: '[sessionId] [transcript|continue|digest]' },
       handler: async ({ rawInput, agent }) => {
         const parts = String(rawInput ?? '').trim().split(/\s+/u).filter(Boolean)
@@ -577,7 +577,7 @@ export function apply(ctx) {
           const { markdown, messages } = sessionEventsToMarkdown(events, { mode })
           return {
             kind: 'success',
-            text: `已生成续聊包（${messages} 条消息，${markdown.length} 字符，模式 ${mode}）。\n\n${markdown}`,
+            text: `已导出会话 Markdown（${messages} 条消息，${markdown.length} 字符，模式 ${mode}）。\n\n${markdown}`,
           }
         } catch (error) {
           const failure = asBridgeError(error)
